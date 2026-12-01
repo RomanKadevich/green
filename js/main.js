@@ -13,25 +13,11 @@ menuButton.addEventListener("click", () =>
   setMenu(menuButton.getAttribute("aria-expanded") !== "true"),
 );
 navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a, [data-dialog]")) setMenu(false);
+  if (event.target.closest("a")) setMenu(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setMenu(false);
 });
-document.addEventListener("click", (event) => {
-  const trigger = event.target.closest("[data-dialog]");
-  if (trigger) {
-    const dialog = document.getElementById(trigger.dataset.dialog);
-    dialog.showModal();
-  }
-  if (event.target.closest("[data-close-dialog]"))
-    event.target.closest("dialog").close();
-});
-for (const dialog of document.querySelectorAll("dialog")) {
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-}
 
 function visibleCards() {
   return matchMedia("(max-width:767px)").matches

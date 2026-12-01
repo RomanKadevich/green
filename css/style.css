@@ -903,37 +903,6 @@ section[id], #rules, #top  {
   transform: scaleX(-1);
 }
 
-/* Диалоги. */
-.modal  {
-  width: min(620px,calc(100vw - 32px));
-  padding: 0;
-  border: 2px solid var(--gold);
-  border-radius: 24px;
-  background: #165d35;
-  color: white;
-}
-
-.modal::backdrop  {
-  background: #062d18b3;
-}
-
-.modal-inner  {
-  padding: 32px;
-  font-family: "Manrope Variable",sans-serif;
-  line-height: 1.6;
-}
-
-.modal h2  {
-  margin-block: 12px;
-  font-size: 26px;
-}
-
-.modal-close  {
-  float: right;
-  color: var(--gold);
-  text-decoration: underline;
-}
-
 /* Наложения и отдельные снежинки. */
 .win-badge  {
   left:9.2371%;
